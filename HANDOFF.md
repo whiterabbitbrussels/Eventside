@@ -101,25 +101,28 @@ guessing them on a live promoter's page would be wrong.
 The **news** and **festival** sections were not built for the same reason —
 there is no EMF news or festival content to put in them.
 
-### The dancefloor-POV background loop
+### The dancefloor-POV background loop — dropped (15.08.2026)
 
-Requested: a loop shot as if from the floor — lasers passing close, heavy smoke,
-indoor concert. The current `hero-loop.*` is **not** that: it's generated
-procedurally by `scripts/make-hero-frames.mjs` from a still, and it looks it.
-Volumetric smoke and lasers crossing the frame need generated video, not a
-drifting crop.
+A loop shot as if from the floor — lasers passing close, heavy smoke, indoor
+concert — was asked for, and never produced. It was never rejected on its
+merits: it lost its place when the Live Nation design was chosen, because that
+layout has no background video at all. The full-height carousel took over the
+slot the strobe hero used to fill. Confirmed dropped rather than pending.
 
-Note this only affects the **original** design. The Live Nation variant has no
-background video at all — the carousel replaced it.
+It would only come back if the original design were revived. The existing
+`hero-loop.*` is not it either: `scripts/make-hero-frames.mjs` generates it
+procedurally from a still, and volumetric smoke and lasers crossing the frame
+need generated video, not a drifting crop.
 
 ### Still open
 
-- Which of the two designs ships.
 - The original design is still dark with the fluo palette. Only the Live Nation
-  variant was moved to neutral.
+  variant was moved to neutral. It is no longer what ships, but it is still in
+  the repo and still builds.
 - Mobile nav: below 1080px the header links are hidden with no menu to replace
   them. The same destinations are in the footer, so nothing is unreachable, but
   a proper menu is missing.
+- `time` and `status` on events are still unset — see above.
 
 ## Deployment
 
@@ -127,24 +130,33 @@ Live at **electromusic.vercel.app** — Vercel project `electromusic`, connected
 GitHub `whiterabbitbrussels/Eventside`, deploying branch `main`. Push to `main`
 and Vercel rebuilds by itself.
 
-Careful: what's on GitHub is an **older manual upload** (drag-and-drop through
-the GitHub web UI). It predates the H.264 video fix, the logo support and the
-whole Live Nation variant. Push this working tree to `main` to bring it level.
+The repo is **`whiterabbitbrussels/Electromusic`** — it was renamed from
+`Eventside`, which now only survives as a GitHub redirect.
 
-**This working tree is not a git repository** — there is no `.git` here at all,
-so there is nothing to push yet and no history to compare against the remote.
-Bringing it level means `git init`, adding the remote, and force-replacing
-`main` — which overwrites the manual upload. Confirm before doing that.
+Done on 15.08.2026: the working tree was put under git and force-pushed to
+`main`, replacing the old manual drag-and-drop upload (`7f56d78`, still
+reachable by SHA for a while). That upload predated the H.264 video fix, the
+logo support and the whole Live Nation variant.
 
-Note the deployed project builds the *original* design. To ship the Live Nation
-one instead, set `VITE_VARIANT=livenation` in the Vercel project's environment
-variables, or change the build command to `npm run build:ln` with output
-directory `dist-ln`.
+**Vercel builds the Live Nation variant**, and that choice lives in
+`vercel.json` in the repo rather than in the dashboard, so it is versioned and
+visible in the code:
+
+```json
+{ "buildCommand": "npm run build:ln", "outputDirectory": "dist-ln" }
+```
+
+Delete that file to go back to the original design. Note it overrides whatever
+the Vercel project settings say.
 
 ## Links
 
-- Original design: https://claude.ai/code/artifact/a98e68fc-63b3-4d7b-8aeb-a51292a87579
-- Live Nation version: https://claude.ai/code/artifact/88963b86-987c-4360-be22-3f5edafb91d4
+- Live site: https://electromusic.vercel.app — the Live Nation variant
+- Current shareable page: https://claude.ai/code/artifact/30359164-29f2-4914-ae20-cecb4cf4686a
+- Earlier artifacts, from before the neutral palette and the full-screen
+  carousel — kept only for comparison:
+  - Original design: https://claude.ai/code/artifact/a98e68fc-63b3-4d7b-8aeb-a51292a87579
+  - First Live Nation pass: https://claude.ai/code/artifact/88963b86-987c-4360-be22-3f5edafb91d4
 
 Both are private Claude artifacts — shareable from the page's own Share menu.
 

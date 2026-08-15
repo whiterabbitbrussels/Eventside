@@ -207,6 +207,46 @@ a:hover {
   filter: invert(1);
 }
 
+/* The cube pulsing on a four-to-the-floor kick, like a speaker cone. Two hits
+   per 857ms — 140 BPM, roughly the tempo EMF actually books. The squash after
+   each hit is what reads as a cone rebounding rather than a logo simply
+   growing, and the alternating tilt keeps the two beats from looking identical.
+   Defined here rather than in ln.css because styles.css is in both builds.
+
+   `transform-box`/`transform-origin` keep the pivot at the mark's centre. */
+@keyframes logoKick {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  7% {
+    transform: scale(1.13) rotate(-3.5deg);
+  }
+  20% {
+    transform: scale(0.975) rotate(0.5deg);
+  }
+  34% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1) rotate(0deg);
+  }
+  57% {
+    transform: scale(1.09) rotate(3.5deg);
+  }
+  70% {
+    transform: scale(0.985) rotate(-0.5deg);
+  }
+  84%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.nav-logo-mark {
+  transform-origin: center;
+  animation: logoKick 857ms cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
+}
+
 .nav-wordmark {
   font-family: 'Anton', sans-serif;
   font-size: 18px;
@@ -723,7 +763,9 @@ a:hover {
   .bg-orb--violet,
   .bg-orb--cyan,
   .hero-photo-main,
-  .hero-photo-accent-inner {
+  .hero-photo-accent-inner,
+  .nav-logo-mark,
+  .ln-logo-mark {
     animation: none;
   }
 

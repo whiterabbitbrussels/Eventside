@@ -147,6 +147,9 @@
   max-width: 150px;
   object-fit: contain;
   display: block;
+  /* Keyframes live in styles.css, which is in both builds. */
+  transform-origin: center;
+  animation: logoKick 857ms cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
 }
 
 /* Only needed if a light-on-transparent logo is supplied; the EMF mark is
